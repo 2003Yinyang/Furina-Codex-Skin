@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "furina-white-dew-theater",
+  "name": "芙宁娜 · 白露剧场",
+  "brandSubtitle": "",
+  "tagline": "",
+  "projectPrefix": "",
+  "projectLabel": "",
+  "statusText": "",
+  "quote": "",
+  "image": "portal-stage-v1.png",
+  "colors": {
+    "background": "#8fc2dc",
+    "panel": "#f8fcff",
+    "panelAlt": "#d8edf7",
+    "accent": "#2f9bd1",
+    "accentAlt": "#286caa",
+    "secondary": "#76d6f4",
+    "highlight": "#3459a5",
+    "text": "#102c45",
+    "muted": "#45677f",
+    "line": "rgba(28, 113, 164, .36)"
+  }
+}
