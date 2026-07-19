@@ -13,6 +13,11 @@ while IFS= read -r file; do "$NODE" --check "$file" >/dev/null; done < <(
   /usr/bin/find "$ROOT/scripts" "$ROOT/assets" -type f \( -name '*.mjs' -o -name '*.js' \) -print
 )
 
+/usr/bin/grep -F -q 'exec "$ROOT/scripts/install-dream-skin-macos.sh" "$@"' "$ROOT/install.sh" || {
+  printf 'The root installer must forward arguments such as --no-launch.\n' >&2
+  exit 1
+}
+
 if /usr/bin/grep -R -n -E 'dream-skin-skin|DREAM_SKIN_SKIN|1\.0\.0-rc2' \
   "$ROOT/scripts" "$ROOT/assets" >/dev/null; then
   printf 'Legacy release-candidate identifiers remain in runtime files.\n' >&2

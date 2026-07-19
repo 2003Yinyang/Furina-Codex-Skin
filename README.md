@@ -126,15 +126,42 @@
 - 已安装并至少启动过一次 Codex 桌面端。
 - 官方应用位于 `/Applications/ChatGPT.app`，且代码签名完整。
 
+## 推荐：直接交给 Codex 安装
+
+不熟悉 Git 或终端时，直接把下面这段话复制给 Codex：
+
+```text
+请帮我安装这个 Codex 皮肤：
+https://github.com/2003Yinyang/Furina-Codex-Skin
+
+请检查仓库说明与安装脚本，完成以下操作：
+1. 确认当前是 macOS，且 /Applications/ChatGPT.app 存在。
+2. 克隆或更新仓库。
+3. 在仓库目录执行 ./install.sh --no-launch，安装时不要重启或强制结束当前 Codex。
+4. 安装完成后运行 ~/.codex/codex-dream-skin-studio/scripts/doctor-macos.sh 做静态检查。
+5. 告诉我正常退出当前 Codex，然后双击桌面的 Furina Codex.command 启动主题。
+6. 不要修改 ChatGPT.app、app.asar、代码签名或 API Key。
+```
+
+Codex 会完成下载、安装和静态检查。由于它不能在保留当前任务连接的同时重启自身，最后仍需你正常退出一次 Codex，再双击桌面的主题启动器。完整的 AI 安装说明见 [`INSTALL_WITH_CODEX.md`](INSTALL_WITH_CODEX.md)。
+
 ## 从 Git 安装
 
-仓库为私有项目，需要先登录有权限的 GitHub 账号：
+仓库为公开项目，可以直接克隆：
 
 ```bash
 git clone https://github.com/2003Yinyang/Furina-Codex-Skin.git
 cd Furina-Codex-Skin
 ./install.sh
 ```
+
+如果安装命令正由当前 Codex 任务执行，请使用：
+
+```bash
+./install.sh --no-launch
+```
+
+它会完成安装并创建桌面入口，但不会在任务过程中重启 Codex。
 
 也可以下载 [v1.0.0 Release](https://github.com/2003Yinyang/Furina-Codex-Skin/releases/tag/v1.0.0)，解压后双击：
 
